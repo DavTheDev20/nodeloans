@@ -1,5 +1,6 @@
 import { Sequelize, DataTypes } from "sequelize";
 import { sequelize } from "../dbConnect.js";
+import { Facility } from "./facility.model.js";
 
 export const Deal = sequelize.define(
   "Deal",
@@ -14,3 +15,6 @@ export const Deal = sequelize.define(
   },
   { timestamps: true }
 );
+
+Deal.hasMany(Facility);
+Facility.belongsTo(Deal);
